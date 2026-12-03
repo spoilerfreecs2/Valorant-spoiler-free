@@ -58,9 +58,9 @@
       "name": "VCT 2027: Pacific Kickoff",
       "page": "/event/3181/vct-2027-pacific-kickoff",
       "year": "2027",
-      "sdate": "2027-01-11",
+      "sdate": "2027-01-10",
       "edate": "2027-01-31",
-      "dates": "11–31 January 2027",
+      "dates": "10–31 January 2027",
       "location": "centralwOrld, Bangkok",
       "teamsText": "",
       "image": "https://owcdn.net/img/640f5ae002674.png",
@@ -78,7 +78,7 @@
       "sdate": "2027-01-03",
       "edate": "2027-02-26",
       "dates": "3 January – 26 February 2027",
-      "location": "Riot Games Arena, São Paulo",
+      "location": "Riot Games Arena 2, São Paulo",
       "teamsText": "",
       "image": "https://owcdn.net/img/640f5ab71dfbb.png",
       "imageDark": "",
@@ -13032,6 +13032,6 @@
       ]
     }
   },
-  "updatedAt": "2026-12-02T11:10:59.077Z",
+  "updatedAt": "2026-12-03T13:44:45.400Z",
   "featured": "valorant-champions-2026"
 }
