@@ -1,0 +1,35 @@
+name: Send the old github.io address to the new site
+
+# The video watcher and the site now run on Cloudflare (code on GitLab).
+# This publishes one small page on the old address,
+# https://spoilerfreecs2.github.io/Valorant-spoiler-free/, that sends visitors (and any old #/ link) to
+# the same place on https://valorant.liveagain.observer/. It runs when main changes or by hand, never on a timer.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  moved:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node watcher/redirect.mjs _moved "https://spoilerfreecs2.github.io/Valorant-spoiler-free/" "https://valorant.liveagain.observer/" "Live Again Valorant"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _moved
+      - id: deployment
+        uses: actions/deploy-pages@v4
